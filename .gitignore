@@ -1,0 +1,6 @@
+results/
+.venv/
+**/__pycache__/
+data/
+gene_list.txt
+.env

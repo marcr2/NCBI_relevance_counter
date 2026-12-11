@@ -16,7 +16,7 @@ OUTPUT_FILE = f"{results_dir}/breast_cancer_primary_audit.csv"
 genes = [g.strip() for g in RAW_LINES.replace("\n", ",").split(",") if g.strip()]
 RAW_LINES = ",".join(genes)
 unique_genes = sorted(set(genes))
-print(f"Unique genes: {len(genes)}")
+print(f"Unique genes: {len(unique_genes)}")
 
 # validate the NCBI key
 if validate_ncbi_key(raw_key):
@@ -28,7 +28,7 @@ else:
 
 session = requests.Session()
 results = []
-for idx, gene in enumerate(genes, 1):
+for idx, gene in enumerate(unique_genes, 1):
     term = (
         f'("{gene}"[Title/Abstract] AND ("gene"[Title/Abstract] OR "protein"[Title/Abstract] '
         f'OR "expression"[Title/Abstract] OR "mutation"[Title/Abstract])) '
@@ -68,8 +68,8 @@ for idx, gene in enumerate(genes, 1):
 
     results.append((gene, count, pmids))
 
-    if idx % 25 == 0 or idx == len(genes):
-        print(f"Processed {idx}/{len(genes)}...")
+    if idx % 25 == 0 or idx == len(unique_genes):
+        print(f"Processed {idx}/{len(unique_genes)}...")
 
     time.sleep(0.12 if NCBI_API_KEY else 0.36)
 
